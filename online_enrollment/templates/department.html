@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title%}Department{% endblock  %}
+
+{% block content %}
+
+    <h1>Department</h1>
+    <ol>
+    {% for department in departments %}
+        <li>
+            <div>
+                <p><b>{{ department.name }}</b></p>
+                <p> ID: <b>{{ department.department_id }}</b></p>
+                <p>Department Head: {{ department.department_head }}</p>
+                <p>Year Founded: {{ department.year_founded }}</p>
+            </div>
+        </li>
+        {% empty %}
+            <li>No Department Found</li>
+        {% endfor %}
+    </ol>
+{% endblock  %}
+

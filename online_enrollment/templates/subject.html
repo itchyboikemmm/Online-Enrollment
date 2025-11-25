@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title%}Subject{% endblock  %}
+
+{% block content %}
+
+    <h1>SUBJECTS</h1>
+    <ol>
+    {% for subject in subjects %}
+        <li>
+            <div>
+                <p><b>{{ subject.subject_name|upper }}, {{ subject.subject_code|upper }}</b></p>
+                <p>Faculty ID: <b>{{ subject.faculty_id }}</b></p>
+                <p>Units: {{ subject.units }}</p>
+                <p>Department: {{ faculty.department }}</p>
+            </div>
+        </li>
+        {% empty %}
+            <li>No Subjects Found</li>
+        {% endfor %}
+    </ol>
+{% endblock  %}
+

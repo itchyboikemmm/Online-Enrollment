@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title%}Schedule{% endblock  %}
+
+{% block content %}
+
+    <h1>SCHEDULE</h1>
+    <ol>
+    {% for schedule in schedules %}
+        <li>
+            <div>
+                <p><b>{{ schedule.subject|upper }}</b></p>
+                <p>Schedule ID: <b>{{ schedule.schedule_id }}</b></p>
+                <p>Schedule Day: <b>{{ schedule.day }}</b></p>
+                <p>Schedule Start and End Time: (<b>{{ schedule.start_time }}</b>-<b>{{ schedule.end_time }}</b>)</p>
+            </div>
+        </li>
+        {% empty %}
+            <li>No Schedule Found</li>
+        {% endfor %}
+    </ol>
+{% endblock  %}
+

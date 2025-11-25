@@ -1,0 +1,25 @@
+    {% extends "base.html" %}
+    {% block title%}Students{% endblock  %}
+
+    {% block content %}
+
+        <h1>ENROLLED STUDENTS</h1>
+        <ol>
+        {% for student in students %}
+            <li>
+                <div>
+                    <p><b>{{ student.last_name|upper }}</b>, <b>{{ student.first_name|upper }}</b></p>
+                    <p>Student ID Number: <b>{{ student.student_id }}</b></p>
+                    <p>Student Address: <b>{{ student.student_address }}</b></p>
+                    <p>Student Date of Birth: <b>{{ student.student_dob }}</b></p>
+                    <p>
+                        <a href="{% url 'edit_student' student.pk %}">Edit</a>
+                    </p>
+                </div>
+            </li>
+            {% empty %}
+                <li>No Student Found</li>
+            {% endfor %}
+        </ol>
+    {% endblock  %}
+

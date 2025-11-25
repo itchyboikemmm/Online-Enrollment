@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title%}Faculty{% endblock  %}
+
+{% block content %}
+
+    <h1>FACULTY</h1>
+    <ol>
+    {% for faculty in faculties %}
+        <li>
+            <div>
+                <p><b>{{ faculty.last_name|upper }}, {{ faculty.first_name|upper }}</b></p>
+                <p>Faculty ID: <b>{{ faculty.faculty_id }}</b></p>
+                <p>Position: {{ faculty.position }}</p>
+                <p>Department: {{ faculty.department }}</p>
+            </div>
+        </li>
+        {% empty %}
+            <li>No Faculty Found</li>
+        {% endfor %}
+    </ol>
+{% endblock  %}
+
